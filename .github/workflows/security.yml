@@ -23,15 +23,14 @@ jobs:
 
       - name: Scan repository files
         run: /tmp/gitleaks dir . --redact --verbose --exit-code 1
-
-  semgrep:
+ semgrep:
     name: Semgrep SAST
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-        - name: Run Semgrep
+      - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         with:
           config: p/security-audit
