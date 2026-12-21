@@ -37,7 +37,7 @@ jobs:
       - name: Run Semgrep
         run: |
           python -m pip install semgrep
-          semgrep scan --config p/security-audit --error .
+          semgrep scan --config p/javascript --error .
 
   trivy:
     name: Trivy Filesystem Scan
