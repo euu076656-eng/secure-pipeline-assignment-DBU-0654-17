@@ -1,3 +1,4 @@
+
 name: Secure CI/CD Pipeline
 
 on:
@@ -7,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
   gitleaks:
@@ -17,13 +17,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install Gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz -C /tmp
 
-      - name: Scan repository
-        run: gitleaks detect --source . --verbose
+      - name: Scan repository files
+        run: /tmp/gitleaks dir . --redact --verbose --exit-code 1
