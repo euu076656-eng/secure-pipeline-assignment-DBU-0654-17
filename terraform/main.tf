@@ -24,6 +24,10 @@ resource "aws_instance" "secure_server" {
   ebs_optimized = true
   monitoring    = true
 
+  root_block_device {
+    encrypted = true
+  }
+
   tags = {
     Name = "Secure Server"
   }
