@@ -66,3 +66,42 @@ jobs:
         with:
           directory: terraform
           soft_fail: false
+  hard_security_gate:
+    name: Hard Security Gate - CRITICAL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Block CRITICAL vulnerabilities
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+  soft_security_gate:
+    name: Soft Security Gate - MEDIUM and LOW
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Report MEDIUM and LOW vulnerabilities
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          ignore-unfixed: true
+          exit-code: '0'
+          format: table
+          output: trivy-soft-report.txt
+
+      - name: Upload security report
+        uses: actions/upload-artifact@v4
+        with:
+          name: soft-security-report
+          path: trivy-soft-report.txt
