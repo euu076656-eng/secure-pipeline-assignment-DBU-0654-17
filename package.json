@@ -1,0 +1,21 @@
+{
+  "name": "secure-pipeline-assignment-dbu-0654-17",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/euu076656-eng/secure-pipeline-assignment-DBU-0654-17.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/euu076656-eng/secure-pipeline-assignment-DBU-0654-17/issues"
+  },
+  "homepage": "https://github.com/euu076656-eng/secure-pipeline-assignment-DBU-0654-17#readme"
+}
