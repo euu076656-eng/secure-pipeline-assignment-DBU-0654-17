@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/euu076656-eng/secure-pipeline-assignment-DBU-0654-17/issues"
   },
-  "homepage": "https://github.com/euu076656-eng/secure-pipeline-assignment-DBU-0654-17#readme"
+  "homepage": "https://github.com/euu076656-eng/secure-pipeline-assignment-DBU-0654-17#readme",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
 }
