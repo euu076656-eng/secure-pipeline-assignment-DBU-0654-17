@@ -31,11 +31,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run Semgrep
+        - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         with:
           config: p/security-audit
-
+          auditOn: never
   trivy:
     name: Trivy Filesystem Scan
     runs-on: ubuntu-latest
