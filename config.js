@@ -1,3 +1,3 @@
-const AWS_KEY = "AKIAQ7M9X2P4L8N6C3VD";
+const AWS_KEY = process.env.AWS_KEY;
 
 module.exports = AWS_KEY;
