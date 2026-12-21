@@ -16,6 +16,13 @@ resource "aws_instance" "secure_server" {
   instance_type          = "t2.micro"
   vpc_security_group_ids = [aws_security_group.secure_sg.id]
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
+ 
+ metadata_options {
+    http_tokens = "required"
+  }
+
+  ebs_optimized = true
+  monitoring    = true
 
   tags = {
     Name = "Secure Server"
