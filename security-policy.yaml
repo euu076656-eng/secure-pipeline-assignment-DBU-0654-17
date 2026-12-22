@@ -1,0 +1,17 @@
+security_policy:
+  hard_gate:
+    severity:
+      - CRITICAL
+    action: fail
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    action: report_only
+
+  exceptions:
+    - vulnerability: CVE-2023-44487
+      action: ignore
+      reason: Temporary approved exception
+      expires: "2027-01-21"
